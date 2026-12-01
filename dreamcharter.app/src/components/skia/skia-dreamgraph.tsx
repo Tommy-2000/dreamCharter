@@ -1,9 +1,6 @@
 import { useDreamGraphContext } from '@/hooks/skia/use-dreamgraph-context';
 import { useDreamGraphProvider } from '@/hooks/skia/use-dreamgraph-provider';
-import {
-  DreamGraphLink,
-  DreamGraphLinks
-} from '@/utils/types/dreamgraph-props';
+import { DreamGraphLinks } from '@/utils/types/dreamgraph-props';
 import { useEffect, useMemo, useState } from 'react';
 import {
   useCompetingGestures,
@@ -13,6 +10,7 @@ import {
 import {
   Circle,
   Fill,
+  Group,
   Path,
   SkColor,
   Skia,
@@ -48,53 +46,9 @@ export default function SkiaDreamGraph() {
   );
   const [size, setSize] = useState<SkSize>(dreamGraphContext.state.size);
 
-  const renderLinks = useMemo(
-    () =>
-      links.map((dreamGraphLink: DreamGraphLink, index) => {
-        const c = dreamGraphLink.currentNode;
-        const n = dreamGraphLink.nextNode;
-        const p = dreamGraphLink.path;
-        const renderedPath = Skia.PathBuilder.Make()
-          .moveTo(c.position.x, c.position.y)
-          .addPath(Skia.Path.Make())
-          .lineTo(n.position.x, n.position.y)
-          .close()
-          .build();
-        if (c)
-          return (
-            <Circle
-              key={index}
-              cx={c.position.x}
-              cy={c.position.y}
-              r={c.radius}
-              color={c.colour}
-            />
-          );
-        if (n)
-          return (
-            <Circle
-              key={index}
-              cx={n.position.x}
-              cy={n.position.y}
-              r={n.radius}
-              color={n.colour}
-            />
-          );
-
-        if (p)
-          return (
-            <Path
-              key={index}
-              path={renderedPath}
-              color={p.colour}
-              strokeWidth={p.strokeWidth}
-            />
-          );
-      }),
-    [links, canvasRef]
-  );
-
-  // Reset or initialise the state of the DreamChart with the values in its state
+  // Reset or initialise the state of the DreamChart with the values that already exist in its state
+  // This is called first before any other calls to Skia components
+  // Think about the link between this and the canvasRef
   useEffect(() => {
     const initState = dreamGraphContext.addListener(state => {
       setLinks(state.links);
@@ -106,30 +60,9 @@ export default function SkiaDreamGraph() {
     };
   }, [dreamGraphContext, canvasRef]);
 
-  function renderLink() {
-    dreamGraphContext.commands.addLink(
-      {
-        position: Skia.Point(300, 300),
-        radius: 5,
-        colour: 'blue'
-      },
-      {
-        position: Skia.Point(400, 100),
-        radius: 6,
-        colour: 'red'
-      },
-      {
-        pathStartPosition: Skia.Point(0, 0),
-        pathEndPosition: Skia.Point(5, 10),
-        strength: 10,
-        colour: 'black'
-      } // The points at the start and end of the path must match the positions of the current and next nodes
-    );
-    console.log('Link Rendered');
-  }
-
-  function setCanvasBackgroundColor() {
-    dreamGraphContext.commands.setBackgroundColor(Skia.Color('black'));
+  function setCanvasBackgroundColor(bkColour: string) {
+    dreamGraphContext.commands.setBackgroundColor(Skia.Color(bkColour));
+    console.log('Background Colour Changed');
   }
 
   const panGesture = usePanGesture({
@@ -139,6 +72,10 @@ export default function SkiaDreamGraph() {
     },
     onUpdate: gesture => {
       setGestureUpdate(`${Math.round(gesture.x)}, ${Math.round(gesture.y)}`);
+      // Update the positions of either node in a link when it is rendering
+      links.map(link => {
+        link.startNode;
+      });
     },
     onFinalize: gesture => {
       // Set debug values to determine gesture position
@@ -150,11 +87,55 @@ export default function SkiaDreamGraph() {
 
   const tapGesture = useTapGesture({
     onActivate: gesture => {
-      renderLink();
+      setCanvasBackgroundColor('orange');
     }
   });
 
   const composedGesture = useCompetingGestures(panGesture, tapGesture);
+
+  const renderDreamGraphLinks = useMemo(
+    () =>
+      links.map((dreamGraphLink, index) => {
+        const s = dreamGraphLink.startNode;
+        const e = dreamGraphLink.endNode;
+        const p = dreamGraphLink.path;
+        const renderedPath = Skia.PathBuilder.Make()
+          .moveTo(s.position.x, s.position.y)
+          .addPath(Skia.Path.Make())
+          .lineTo(e!.position.x, e!.position.y)
+          .close()
+          .build();
+        console.log('Links Rendering');
+        if (s && e && p)
+          return (
+            <Group key={index}>
+              <Circle
+                key={index}
+                cx={s.position.x}
+                cy={s.position.y}
+                r={s.radius}
+                color={s.colour}
+              />
+              <Circle
+                key={index + 1}
+                cx={e.position.x}
+                cy={e.position.y}
+                r={e.radius}
+                color={e.colour}
+              />
+              <Path
+                key={index + 2}
+                path={renderedPath}
+                color={p.colour}
+                style="stroke"
+                strokeCap="round"
+                strokeWidth={p.strokeWidth}
+              />
+            </Group>
+          );
+      }),
+    [links]
+  );
 
   const DreamGraphProvider = useDreamGraphProvider();
 
@@ -163,9 +144,9 @@ export default function SkiaDreamGraph() {
       <SkiaGestureCanvas
         ref={canvasRef}
         gesture={composedGesture}
-        style={{ height: 500, width: 750 }}>
+        style={{ height: 600, width: 1150 }}>
         <Fill color={backgroundColor} />
-        {renderLinks}
+        {renderDreamGraphLinks}
       </SkiaGestureCanvas>
     </DreamGraphProvider>
   );

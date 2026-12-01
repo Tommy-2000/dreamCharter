@@ -1,3 +1,4 @@
+import createDreamGraphLink from '@/components/skia/create-dreamgraph-link';
 import {
   DreamGraphContextProps,
   DreamGraphLink,
@@ -13,11 +14,38 @@ import { size, SkColor, Skia } from 'react-native-skia';
 // Matrix first, then render the graph
 // Is every node in the graph connected? Or can you allow nodes that are not connected?
 
-const createDreamGraphProviderValue = (): DreamGraphContextProps => {
+const createDreamGraphProvider = (): DreamGraphContextProps => {
+  const initDreamGraphLinks = [
+    createDreamGraphLink(
+      {
+        node: Skia.XYWHRect(300, 300, 1, 1),
+        position: Skia.Point(300, 300),
+        radius: 50,
+        colour: 'blue'
+      },
+      {
+        node: Skia.XYWHRect(100, 100, 1, 1),
+        position: Skia.Point(100, 100),
+        radius: 50,
+        colour: 'red'
+      },
+      {
+        path: Skia.Path.Make(),
+        pathStartPosition: Skia.Point(300, 300),
+        pathEndPosition: Skia.Point(400, 400),
+        strength: 100,
+        colour: 'yellow'
+      }
+    )
+  ];
+
+  // This is the initial state of the DreamGraph that is called by the useEffect hook
+  // This would need to remember the placement of links based on the user's previous interactions
   const dreamGraphState: DreamGraphState = {
-    links: [],
+    links: initDreamGraphLinks,
+    hasNode: true,
     hasLinks: false,
-    backgroundColor: Skia.Color('#ffffff'),
+    backgroundColor: Skia.Color('#000000'),
     size: size(24, 24)
   };
 
@@ -29,34 +57,38 @@ const createDreamGraphProviderValue = (): DreamGraphContextProps => {
 
   const dreamGraphCommands = {
     addLink: (
-      currentNode: DreamGraphNode,
-      nextNode: DreamGraphNode,
+      startNode: DreamGraphNode,
+      endNode: DreamGraphNode,
       path: DreamGraphPath
     ) => {
       dreamGraphState.links.forEach((stateLink: DreamGraphLink) => {
         // If the link doesn't exist with the same nodes and path in state then add it to the state
         if (
-          stateLink.currentNode !== currentNode &&
-          stateLink.nextNode !== nextNode &&
-          stateLink.path !== path
+          stateLink.startNode != startNode &&
+          stateLink.endNode != endNode &&
+          stateLink.path != path
         ) {
-          dreamGraphState.links.push({ currentNode, nextNode, path });
+          dreamGraphState.links.push({
+            startNode: startNode,
+            endNode: endNode,
+            path
+          });
         }
       });
       notifyDreamGraphListeners(dreamGraphState);
     },
-    setCurrentNodeInAllLinks: (currentNode: DreamGraphNode) => {
+    setStartNodeInAllLinks: (startNode: DreamGraphNode) => {
       dreamGraphState.links.map(link => {
-        if (currentNode !== link.currentNode) {
-          link.currentNode = currentNode;
+        if (startNode !== link.startNode) {
+          link.startNode = startNode;
         }
       });
       notifyDreamGraphListeners(dreamGraphState);
     },
-    setNextNodeInAllLinks: (nextNode: DreamGraphNode) => {
+    setEndNodeInAllLinks: (endNode: DreamGraphNode) => {
       dreamGraphState.links.map(link => {
-        if (nextNode !== link.nextNode) {
-          link.nextNode = nextNode;
+        if (endNode !== link.endNode) {
+          link.endNode = endNode;
         }
       });
       notifyDreamGraphListeners(dreamGraphState);
@@ -69,27 +101,30 @@ const createDreamGraphProviderValue = (): DreamGraphContextProps => {
       });
       notifyDreamGraphListeners(dreamGraphState);
     },
-    findNodeInLinks: (inputNode: DreamGraphNode) => {
+    findNodesInLinks: (inputNode: DreamGraphNode) => {
       dreamGraphState.links.map(link => {
         if (
-          link.currentNode.position.x === inputNode.position.x &&
-          link.currentNode.position.y === inputNode.position.y
+          link.startNode.position.x === inputNode.position.x &&
+          link.startNode.position.y === inputNode.position.y
         ) {
-          return link.currentNode;
+          return link.startNode;
         } else if (
-          link.nextNode.position.x === inputNode.position.x &&
-          link.nextNode.position.y
+          link.endNode &&
+          link.endNode.position.x === inputNode.position.x &&
+          link.endNode.position.y
         ) {
-          return link.nextNode;
+          return link.endNode;
         }
       });
     },
     checkIfLinksExist: (): boolean => {
-      if (dreamGraphState.links.length == 0) {
+      if (dreamGraphState.links.length <= 1) {
+        dreamGraphState.hasNode = true;
         dreamGraphState.hasLinks = false;
         notifyDreamGraphListeners(dreamGraphState);
         return dreamGraphState.hasLinks;
       } else {
+        dreamGraphState.hasNode = true;
         dreamGraphState.hasLinks = true;
         notifyDreamGraphListeners(dreamGraphState);
         return dreamGraphState.hasLinks;
@@ -121,13 +156,14 @@ const createDreamGraphProviderValue = (): DreamGraphContextProps => {
 };
 
 export const DreamGraphContext = React.createContext<DreamGraphContextProps>(
-  createDreamGraphProviderValue()
+  createDreamGraphProvider()
 );
 
 export const useDreamGraphProvider = () => {
-  const contextValue = useMemo(() => createDreamGraphProviderValue(), []);
+  // Memoize the object from createDreamGraphProvider as a part of the provider
+  const providerValue = useMemo(() => createDreamGraphProvider(), []);
   const dreamGraphProviderComponent = ({ children }: PropsWithChildren) => (
-    <DreamGraphContext.Provider value={contextValue}>
+    <DreamGraphContext.Provider value={providerValue}>
       {children}
     </DreamGraphContext.Provider>
   );

@@ -1,12 +1,14 @@
-import { SkColor, SkPoint, SkSize } from 'react-native-skia';
+import { SkColor, SkPath, SkPoint, SkRect, SkSize } from 'react-native-skia';
 
 export type DreamGraphNode = {
+  node: SkRect;
   position: SkPoint;
   radius: number;
   colour: string;
 };
 
 export type DreamGraphPath = {
+  path: SkPath;
   pathStartPosition: SkPoint;
   pathEndPosition: SkPoint;
   strength: number;
@@ -15,10 +17,11 @@ export type DreamGraphPath = {
   strokeWidth?: number;
 };
 
+// A Link is allowed have one node without a second node and a path connecting them
 export type DreamGraphLink = {
-  currentNode: DreamGraphNode;
-  nextNode: DreamGraphNode;
-  path: DreamGraphPath;
+  startNode: DreamGraphNode;
+  endNode?: DreamGraphNode;
+  path?: DreamGraphPath;
 };
 
 export type DreamGraphLinks = DreamGraphLink[];
@@ -27,17 +30,18 @@ export type DreamGraphState = {
   links: DreamGraphLinks;
   backgroundColor: SkColor;
   size: SkSize;
+  hasNode: boolean;
   hasLinks: boolean;
 };
 
 export type DreamGraphCommands = {
   addLink: (
-    currentNode: DreamGraphNode,
-    nextNode: DreamGraphNode,
+    startNode: DreamGraphNode,
+    endNode: DreamGraphNode,
     path: DreamGraphPath
   ) => void;
-  setCurrentNodeInAllLinks: (currentNode: DreamGraphNode) => void;
-  setNextNodeInAllLinks: (nextNode: DreamGraphNode) => void;
+  setStartNodeInAllLinks: (currentNode: DreamGraphNode) => void;
+  setEndNodeInAllLinks: (nextNode: DreamGraphNode) => void;
   setPathInAllLinks: (path: DreamGraphPath) => void;
   checkIfLinksExist: () => boolean;
   setBackgroundColor: (backgroundColor: SkColor) => void;
@@ -51,4 +55,21 @@ export interface DreamGraphContextProps {
   addListener: (
     graphListener: (dreamGraphState: DreamGraphState) => void
   ) => () => void;
+}
+
+export type DreamGraphMenu =
+  | 'addLink'
+  | 'removeLink'
+  | 'editLink'
+  | 'backgroundColour';
+
+export type DreamGraphMenuState = {
+  graphMenu: DreamGraphMenu | undefined;
+};
+
+export interface DreamGraphMenuContextProps {
+  state: DreamGraphMenuState;
+  addListener: (
+    graphMenuListener: (dreamGraphMenuState: DreamGraphMenuState) => void
+  ) => void;
 }

@@ -26,12 +26,12 @@ export default function createDreamGraphLink(
     strokeWidth: pathStrokeWidth
   }: DreamGraphPath
 ): DreamGraphLink {
-  const currentDGNode = createDreamGraphNode(
+  const startDGNode = createDreamGraphNode(
     currentNodePosition,
     currentNodeRadius,
     currentNodeColor
   );
-  const nextDGNode = createDreamGraphNode(
+  const endDGNode = createDreamGraphNode(
     nextNodePosition,
     nextNodeRadius,
     nextNodeColor
@@ -46,8 +46,8 @@ export default function createDreamGraphLink(
   );
 
   return {
-    currentNode: currentDGNode,
-    nextNode: nextDGNode,
+    startNode: startDGNode,
+    endNode: endDGNode,
     path: linkedPath
   };
 }
