@@ -3,21 +3,57 @@ import {
   DreamGraphNode,
   DreamGraphPath
 } from '@/utils/types/dreamgraph-props';
-import createDreamGraphNode from './create-dreamgraph-node';
-import createDreamChartPath from './create-dreamgraph-path';
+import { SkPath, SkPoint, SkRect } from 'react-native-skia';
 
-export default function createDreamGraphLink(
+export function createDreamGraphNode(
+  node: SkRect,
+  nodePosition: SkPoint,
+  nodeRadius: number,
+  nodeColor: string
+): DreamGraphNode {
+  return {
+    node: node,
+    position: nodePosition,
+    radius: nodeRadius,
+    colour: nodeColor
+  };
+}
+
+export function createDreamGraphPath(
+  path: SkPath,
+  pathStartPosition: SkPoint,
+  pathEndPosition: SkPoint,
+  strength: number,
+  colour: string,
+  shape?: 'normal' | 'dashed' | 'discreted',
+  strokeWidth?: number
+): DreamGraphPath {
+  return {
+    path: path,
+    pathStartPosition: pathStartPosition,
+    pathEndPosition: pathEndPosition,
+    strength: strength,
+    colour: colour,
+    shape: shape,
+    strokeWidth: strokeWidth
+  };
+}
+
+export function createDreamGraphLink(
   {
+    node: currentNode,
     position: currentNodePosition,
     radius: currentNodeRadius,
     colour: currentNodeColor
   }: DreamGraphNode,
   {
+    node: nextNode,
     position: nextNodePosition,
     radius: nextNodeRadius,
     colour: nextNodeColor
   }: DreamGraphNode,
   {
+    path: currentPath,
     pathStartPosition: currentNodePathPosition,
     pathEndPosition: nextNodePathPosition,
     strength: pathStrength,
@@ -27,16 +63,19 @@ export default function createDreamGraphLink(
   }: DreamGraphPath
 ): DreamGraphLink {
   const startDGNode = createDreamGraphNode(
+    currentNode,
     currentNodePosition,
     currentNodeRadius,
     currentNodeColor
   );
   const endDGNode = createDreamGraphNode(
+    nextNode,
     nextNodePosition,
     nextNodeRadius,
     nextNodeColor
   );
-  const linkedPath = createDreamChartPath(
+  const linkedPath = createDreamGraphPath(
+    currentPath,
     currentNodePathPosition,
     nextNodePathPosition,
     pathStrength,

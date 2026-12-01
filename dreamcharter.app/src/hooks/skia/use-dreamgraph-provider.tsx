@@ -1,4 +1,4 @@
-import createDreamGraphLink from '@/components/skia/create-dreamgraph-link';
+import createDreamGraphLink from '@/components/skia/create-dreamgraph-objects';
 import {
   DreamGraphContextProps,
   DreamGraphLink,
@@ -18,16 +18,37 @@ const createDreamGraphProvider = (): DreamGraphContextProps => {
   const initDreamGraphLinks = [
     createDreamGraphLink(
       {
-        node: Skia.XYWHRect(300, 300, 1, 1),
-        position: Skia.Point(300, 300),
-        radius: 50,
+        node: Skia.XYWHRect(500, 300, 1, 1),
+        position: Skia.Point(500, 300),
+        radius: 20,
         colour: 'blue'
       },
       {
         node: Skia.XYWHRect(100, 100, 1, 1),
         position: Skia.Point(100, 100),
-        radius: 50,
+        radius: 20,
         colour: 'red'
+      },
+      {
+        path: Skia.Path.Make(),
+        pathStartPosition: Skia.Point(300, 300),
+        pathEndPosition: Skia.Point(400, 400),
+        strength: 100,
+        colour: 'yellow'
+      }
+    ),
+    createDreamGraphLink(
+      {
+        node: Skia.XYWHRect(300, 300, 1, 1),
+        position: Skia.Point(300, 300),
+        radius: 20,
+        colour: 'grey'
+      },
+      {
+        node: Skia.XYWHRect(500, 500, 1, 1),
+        position: Skia.Point(500, 500),
+        radius: 20,
+        colour: 'green'
       },
       {
         path: Skia.Path.Make(),
@@ -45,7 +66,7 @@ const createDreamGraphProvider = (): DreamGraphContextProps => {
     links: initDreamGraphLinks,
     hasNode: true,
     hasLinks: false,
-    backgroundColor: Skia.Color('#000000'),
+    backgroundColor: Skia.Color('#ffffff'),
     size: size(24, 24)
   };
 

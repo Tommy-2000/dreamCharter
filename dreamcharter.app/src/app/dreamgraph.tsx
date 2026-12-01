@@ -7,7 +7,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { dreamgraphStyles } from '@/utils/styles';
 import { BottomTabInset, Spacing } from '@/utils/theme';
 import { FiberProvider } from 'its-fine';
-import React, { useState } from 'react';
+import React from 'react';
 import { ActivityIndicator, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -41,24 +41,6 @@ export default function DreamGraphScreen() {
       paddingBottom: Spacing.four
     }
   });
-
-  const [skiaIsReady, setSkiaIsReady] = useState(false);
-
-  // Skia Text Font Rendering
-  // const SkRenderFontMgr = useFonts({
-  //   Nunito: [require('@/assets/fonts/Nunito-Medium.ttf')]
-  // });
-
-  // if (!SkRenderFontMgr) {
-  //   return null;
-  // }
-  // const SkRenderFontStyle = {
-  //   fontFamily: 'Nunito',
-  //   fontWeight: 'normal',
-  //   fontSize: 14
-  // } as const;
-
-  // const SkRenderFont = matchFont(SkRenderFontStyle, SkRenderFontMgr);
 
   return (
     <FiberProvider>

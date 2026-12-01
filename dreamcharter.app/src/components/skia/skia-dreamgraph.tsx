@@ -15,79 +15,59 @@ import {
   SkColor,
   Skia,
   SkSize,
-  useCanvasRef,
-  useCanvasSize
+  useCanvasRef
 } from 'react-native-skia';
 import { SkiaGestureCanvas } from './skia-gesture-canvas';
 
 export default function SkiaDreamGraph() {
-  // Create debug state values for tracking gestures
-  const [gestureBegin, setGestureActivate] = useState<undefined | string>();
-  const [gestureUpdate, setGestureUpdate] = useState<undefined | string>();
-  const [gestureEnd, setGestureEnd] = useState<undefined | string>();
-
-  // Get the width and height from the size of the Skia canvas
-  const {
-    size: { width, height },
-    onLayout
-  } = useCanvasSize();
-
   // Get the RefObject containing the ref to the Skia Canvas
   // This preserves the state of the Skia canvas when navigating across different tabs
   const canvasRef = useCanvasRef();
 
   // Set the state for the DreamChart Skia component including context, links, backgroundColor and size
   const dreamGraphContext = useDreamGraphContext();
-  const [links, setLinks] = useState<DreamGraphLinks>(
+  const [links, setLinksInState] = useState<DreamGraphLinks>(
     dreamGraphContext.state.links
   );
-  const [backgroundColor, setBackgroundColor] = useState<SkColor>(
+  const [backgroundColor, setBackgroundColorInState] = useState<SkColor>(
     dreamGraphContext.state.backgroundColor
   );
-  const [size, setSize] = useState<SkSize>(dreamGraphContext.state.size);
+  const [size, setSizeInState] = useState<SkSize>(dreamGraphContext.state.size);
+
+  function setCanvasBackgroundColour(bkColour: string) {
+    dreamGraphContext.commands.setBackgroundColor(Skia.Color(bkColour));
+    console.log('Background Colour Changed');
+  }
 
   // Reset or initialise the state of the DreamChart with the values that already exist in its state
   // This is called first before any other calls to Skia components
   // Think about the link between this and the canvasRef
   useEffect(() => {
     const initState = dreamGraphContext.addListener(state => {
-      setLinks(state.links);
-      setBackgroundColor(state.backgroundColor);
-      setSize(state.size);
+      setLinksInState(state.links);
+      setBackgroundColorInState(state.backgroundColor);
+      setSizeInState(state.size);
     });
     return () => {
       initState;
     };
   }, [dreamGraphContext, canvasRef]);
 
-  function setCanvasBackgroundColor(bkColour: string) {
-    dreamGraphContext.commands.setBackgroundColor(Skia.Color(bkColour));
-    console.log('Background Colour Changed');
-  }
-
   const panGesture = usePanGesture({
-    onActivate: gesture => {
-      // Set debug values to determine gesture position
-      setGestureActivate(`${Math.round(gesture.x)}, ${Math.round(gesture.y)}`);
-    },
+    onActivate: gesture => {},
     onUpdate: gesture => {
-      setGestureUpdate(`${Math.round(gesture.x)}, ${Math.round(gesture.y)}`);
-      // Update the positions of either node in a link when it is rendering
       links.map(link => {
         link.startNode;
       });
     },
-    onFinalize: gesture => {
-      // Set debug values to determine gesture position
-      setGestureEnd(`${Math.round(gesture.x)}, ${Math.round(gesture.y)}}`);
-    },
+    onFinalize: gesture => {},
     averageTouches: true, // This only works with Android when getting the average position
     minDistance: 1
   });
 
   const tapGesture = useTapGesture({
     onActivate: gesture => {
-      setCanvasBackgroundColor('orange');
+      setCanvasBackgroundColour('black');
     }
   });
 
