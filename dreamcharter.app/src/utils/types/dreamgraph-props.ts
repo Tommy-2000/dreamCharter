@@ -17,10 +17,10 @@ export type DreamGraphPath = {
   strokeWidth?: number;
 };
 
-// A Link is allowed have one node without a second node and a path connecting them
+// A link must consist of two nodes to render as a Link, otherwise render separate nodes with the correct type
 export type DreamGraphLink = {
   startNode: DreamGraphNode;
-  endNode?: DreamGraphNode;
+  endNode: DreamGraphNode;
   path?: DreamGraphPath;
 };
 
