@@ -441,11 +441,8 @@ FodyWeavers.xsd
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
 
-
-
-
-
-
+# Ignore node_memory for RAM checking for Node.JS projects on local machine
 src/dreamcharter.app/node_memory.ts
 
+# Ignore the canvaskit and rebuild the React Native project with a fresh canvaskit file
 src/dreamcharter.app/public/canvaskit.wasm
