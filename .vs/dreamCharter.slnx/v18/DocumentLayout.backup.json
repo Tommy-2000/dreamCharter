@@ -1,7 +1,12 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\React_Native\\dreamCharter\\dreamCharter\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\React_Native\\dreamCharter\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1BED49D2-74ED-0760-A1D4-23276AECA809}|dreamCharter.AppHost\\dreamCharter.AppHost.csproj|c:\\react_native\\dreamcharter\\dreamcharter.apphost\\apphost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1BED49D2-74ED-0760-A1D4-23276AECA809}|dreamCharter.AppHost\\dreamCharter.AppHost.csproj|solutionrelative:dreamcharter.apphost\\apphost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,7 +14,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
@@ -26,6 +31,24 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{c9c0ae26-aa77-11d2-b3f0-0000f87570ee}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AppHost.cs",
+              "DocumentMoniker": "C:\\React_Native\\dreamCharter\\dreamCharter.AppHost\\AppHost.cs",
+              "RelativeDocumentMoniker": "dreamCharter.AppHost\\AppHost.cs",
+              "ToolTip": "C:\\React_Native\\dreamCharter\\dreamCharter.AppHost\\AppHost.cs",
+              "RelativeToolTip": "dreamCharter.AppHost\\AppHost.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T10:39:46.917Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             }
           ]
         }

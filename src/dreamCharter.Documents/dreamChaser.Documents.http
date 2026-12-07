@@ -1,0 +1,6 @@
+@dreamChaser.Documents_HostAddress = http://localhost:5033
+
+GET {{dreamChaser.Documents_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

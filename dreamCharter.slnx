@@ -1,4 +1,11 @@
 <Solution>
-  <Project Path="dreamCharter.AppHost/dreamCharter.AppHost.csproj" />
-  <Project Path="dreamCharter.ServiceDefaults/dreamCharter.ServiceDefaults.csproj" />
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
+  <Project Path="src/dreamCharter.AppHost/dreamCharter.AppHost.csproj" />
+  <Project Path="src/dreamCharter.Documents/dreamCharter.Documents.csproj" />
+  <Project Path="src/dreamCharter.Messaging/dreamCharter.Messaging.csproj" />
+  <Project Path="src/dreamCharter.Opportunities/dreamCharter.Opportunities.csproj" />
+  <Project Path="src/dreamCharter.ServiceDefaults/dreamCharter.ServiceDefaults.csproj" />
+  <Project Path="src/dreamCharter.Users/dreamCharter.Users.csproj" />
 </Solution>

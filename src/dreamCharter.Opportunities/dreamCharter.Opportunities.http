@@ -1,0 +1,6 @@
+@dreamCharter.Opportunities_HostAddress = http://localhost:5190
+
+GET {{dreamCharter.Opportunities_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

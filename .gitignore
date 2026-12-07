@@ -445,3 +445,7 @@ FodyWeavers.xsd
 
 
 
+
+src/dreamcharter.app/node_memory.ts
+
+src/dreamcharter.app/public/canvaskit.wasm
