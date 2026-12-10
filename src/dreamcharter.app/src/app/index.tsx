@@ -10,6 +10,9 @@ import { WebBadge } from '@/components/web-badge';
 import { dashboardStyles } from '@/utils/styles';
 import { FiberProvider } from 'its-fine';
 
+// Catch any render errors caught by the layout
+export { ErrorBoundary } from 'expo-router';
+
 function getDevMenuHint() {
   if (Platform.OS === 'web') {
     return <TextCard type="small">use browser devtools</TextCard>;

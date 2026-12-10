@@ -1,13 +1,13 @@
 import { SkColor, SkPath, SkPoint, SkRect, SkSize } from 'react-native-skia';
 
-export type DreamGraphNode = {
+export interface DreamGraphNode {
   node: SkRect;
   position: SkPoint;
   radius: number;
   colour: string;
-};
+}
 
-export type DreamGraphPath = {
+export interface DreamGraphPath {
   path: SkPath;
   pathStartPosition: SkPoint;
   pathEndPosition: SkPoint;
@@ -15,26 +15,34 @@ export type DreamGraphPath = {
   colour: string;
   shape?: 'normal' | 'dashed' | 'discreted';
   strokeWidth?: number;
-};
+}
 
 // A link must consist of two nodes to render as a Link, otherwise render separate nodes with the correct type
-export type DreamGraphLink = {
+export interface DreamGraphLink {
   startNode: DreamGraphNode;
   endNode: DreamGraphNode;
   path?: DreamGraphPath;
-};
+}
 
 export type DreamGraphLinks = DreamGraphLink[];
 
-export type DreamGraphState = {
+// The positions are typechecked accordingly
+export interface DreamGraphNodePositions {
+  startNodePositionX: number;
+  startNodePositionY: number;
+  endNodePositionX: number;
+  endNodePositionY: number;
+}
+
+export interface DreamGraphState {
   links: DreamGraphLinks;
   backgroundColor: SkColor;
   size: SkSize;
   hasNode: boolean;
   hasLinks: boolean;
-};
+}
 
-export type DreamGraphCommands = {
+export interface DreamGraphCommands {
   addLink: (
     startNode: DreamGraphNode,
     endNode: DreamGraphNode,
@@ -47,7 +55,7 @@ export type DreamGraphCommands = {
   setBackgroundColor: (backgroundColor: SkColor) => void;
   deleteSelectedLinks: () => void;
   deleteAllLinks: () => void;
-};
+}
 
 export interface DreamGraphContextProps {
   state: DreamGraphState;
@@ -63,9 +71,9 @@ export type DreamGraphMenu =
   | 'editLink'
   | 'backgroundColour';
 
-export type DreamGraphMenuState = {
+export interface DreamGraphMenuState {
   graphMenu: DreamGraphMenu | undefined;
-};
+}
 
 export interface DreamGraphMenuContextProps {
   state: DreamGraphMenuState;

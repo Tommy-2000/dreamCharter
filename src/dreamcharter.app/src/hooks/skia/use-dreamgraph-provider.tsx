@@ -1,4 +1,4 @@
-import createDreamGraphLink from '@/components/skia/create-dreamgraph-objects';
+import { createDreamGraphLink } from '@/components/skia/create-dreamgraph-objects';
 import {
   DreamGraphContextProps,
   DreamGraphLink,
@@ -66,7 +66,7 @@ const createDreamGraphProvider = (): DreamGraphContextProps => {
     links: initDreamGraphLinks,
     hasNode: true,
     hasLinks: false,
-    backgroundColor: Skia.Color('#ffffff'),
+    backgroundColor: Skia.Color('#000000'),
     size: size(24, 24)
   };
 

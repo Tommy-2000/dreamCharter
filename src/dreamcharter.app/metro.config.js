@@ -3,6 +3,7 @@ const { getDefaultConfig } = require('expo/metro-config');
 const {
   wrapWithReanimatedMetroConfig
 } = require('react-native-reanimated/metro-config');
+const { withRozeniteWeb } = require('@rozenite/web/metro');
 
 /** @type {import('expo/metro-config').MetroConfig} */
 const expoConfig = getDefaultConfig(__dirname, {
@@ -10,10 +11,13 @@ const expoConfig = getDefaultConfig(__dirname, {
   isCSSEnabled: true
 });
 
-// expoConfig.resolver.unstable_enablePackageExports = true;
-
 // Metro will resolve the `.wasm` file so Skia can render on Web
 expoConfig.resolver.assetExts.push('wasm');
 
-// Export the expoConfig wrapped with the ReanimatedMetroConfig for Reanimated Logging
-module.exports = wrapWithReanimatedMetroConfig(expoConfig);
+// Wrap the config with React Native Reanimated for reanimated logging
+reanimatedConfig = wrapWithReanimatedMetroConfig(expoConfig);
+
+// // Wrap the config with Rozenite for debugging Tanstack query on React Native Web
+exportConfig = withRozeniteWeb(reanimatedConfig);
+
+module.exports = reanimatedConfig;
